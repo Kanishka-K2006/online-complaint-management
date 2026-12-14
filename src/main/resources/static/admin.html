@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Complaint Portal - Admin</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<div class="dashboard">
+
+    <h1>Admin Dashboard</h1>
+    <p>Manage and monitor all user complaints.</p>
+
+    <h2>All Complaints</h2>
+
+    <button class="btn" onclick="loadAllComplaints()">
+        View All Complaints
+    </button>
+    <!-- Admin Dashboard Statistics -->
+    <div class="stats-container">
+
+        <div class="stat-card total">
+            <h3>Total Complaints</h3>
+            <p id="adminTotalComplaints">0</p>
+        </div>
+
+        <div class="stat-card submitted">
+            <h3>Submitted</h3>
+            <p id="adminSubmittedComplaints">0</p>
+        </div>
+
+        <div class="stat-card progress">
+            <h3>In Progress</h3>
+            <p id="adminProgressComplaints">0</p>
+        </div>
+
+        <div class="stat-card resolved">
+            <h3>Resolved</h3>
+            <p id="adminResolvedComplaints">0</p>
+        </div>
+
+    </div>
+    <!-- Search and Filter Complaints -->
+    <div class="search-filter-container">
+
+        <input
+                type="text"
+                id="searchComplaint"
+                placeholder="Search by complaint title or user name..."
+                maxlength="100"
+                oninput="filterComplaints()">
+
+        <select id="filterStatus" onchange="filterComplaints()">
+            <option value="ALL">All Complaints</option>
+            <option value="SUBMITTED">Submitted</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="RESOLVED">Resolved</option>
+        </select>
+
+    </div>
+    <div id="adminComplaintList"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

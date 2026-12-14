@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Complaint Portal</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<div class="dashboard">
+    <h1>Welcome, <span id="userName">User</span>!</h1>
+    <p>Manage and track your complaints here.</p>
+
+    <div class="form-container">
+        <h2>Submit a Complaint</h2>
+
+        <form id="complaintForm">
+
+            <input type="text" id="title"
+                   placeholder="Complaint Title"
+                   maxlength="100" required>
+
+            <textarea id="description"
+                      placeholder="Describe your complaint"
+                      minlength="10"
+                      maxlength="1000"
+                      required></textarea>
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Public Infrastructure">Public Infrastructure</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit" class="btn">
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <p id="complaintMessage"></p>
+    </div>
+
+    <div class="my-complaints">
+        <h2>My Complaints</h2>
+        <button class="btn" onclick="loadComplaints()">
+            View My Complaints
+        </button>
+
+        <!-- Dashboard Statistics -->
+        <div class="stats-container">
+
+            <div class="stat-card total">
+                <h3>Total Complaints</h3>
+                <p id="totalComplaints">0</p>
+            </div>
+
+            <div class="stat-card submitted">
+                <h3>Submitted</h3>
+                <p id="submittedComplaints">0</p>
+            </div>
+
+            <div class="stat-card progress">
+                <h3>In Progress</h3>
+                <p id="progressComplaints">0</p>
+            </div>
+
+            <div class="stat-card resolved">
+                <h3>Resolved</h3>
+                <p id="resolvedComplaints">0</p>
+            </div>
+
+        </div>
+
+        <div id="complaintList"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

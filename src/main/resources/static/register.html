@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Complaint Portal</h2>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<div class="form-container">
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+        <input type="text" id="name"
+               placeholder="Full Name"
+               autocomplete="name" required>
+
+        <input type="email" id="email"
+               placeholder="Email Address"
+               autocomplete="email" required>
+
+        <input type="password" id="password"
+               placeholder="Password"
+               autocomplete="new-password"
+               minlength="8" required>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p>Already have an account?
+        <a href="login.html">Login here</a>
+    </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
